@@ -1,0 +1,442 @@
+Source scan passed for 15 modules and 32 public theorems.
+$DEPS denotes the pinned package directory, optionally set by CLIFFORD_DEPS.
+$ git -C $DEPS/mathlib rev-parse HEAD
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+exit 0
+
+$ git -C $DEPS/mathlib status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/plausible rev-parse HEAD
+77e08eddc486491d7b9e470926b3dbe50319451a
+exit 0
+
+$ git -C $DEPS/plausible status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/LeanSearchClient rev-parse HEAD
+25078369972d295301f5a1e53c3e5850cf6d9d4c
+exit 0
+
+$ git -C $DEPS/LeanSearchClient status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/importGraph rev-parse HEAD
+e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+exit 0
+
+$ git -C $DEPS/importGraph status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/proofwidgets rev-parse HEAD
+c4919189477c3221e6a204008998b0d724f49904
+exit 0
+
+$ git -C $DEPS/proofwidgets status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/aesop rev-parse HEAD
+5d50b08dedd7d69b3d9b3176e0d58a23af228884
+exit 0
+
+$ git -C $DEPS/aesop status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/Qq rev-parse HEAD
+fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+exit 0
+
+$ git -C $DEPS/Qq status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/batteries rev-parse HEAD
+f5d04a9c4973d401c8c92500711518f7c656f034
+exit 0
+
+$ git -C $DEPS/batteries status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C $DEPS/Cli rev-parse HEAD
+02dbd02bc00ec4916e99b04b2245b30200e200d0
+exit 0
+
+$ git -C $DEPS/Cli status --porcelain --untracked-files=no
+
+exit 0
+
+$ lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+exit 0
+
+Fresh serial build. $BUILD denotes a new empty directory.
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Basic.olean CliffordCM/Basic.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Chains.olean CliffordCM/Chains.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Necessary.olean CliffordCM/Necessary.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Reserve.olean CliffordCM/Reserve.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Layout.olean CliffordCM/Layout.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Transfer.olean CliffordCM/Transfer.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Finite.olean CliffordCM/Finite.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Donors.olean CliffordCM/Donors.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Infinite.olean CliffordCM/Infinite.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Assemble.olean CliffordCM/Assemble.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Criterion.olean CliffordCM/Criterion.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Bounds.olean CliffordCM/Bounds.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Intrinsic.olean CliffordCM/Intrinsic.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM/Fork.olean CliffordCM/Fork.lean
+exit 0
+$ lean -j1 -DwarningAsError=true -o $BUILD/CliffordCM.olean CliffordCM.lean
+exit 0
+$ lean -j1 -DwarningAsError=true Audit.lean
+def CliffordCM.HasCM.{u} : {S : Type u} → (S → S → S) → Prop :=
+fun {S} op => ∃ f, Function.Bijective f ∧ Function.Bijective fun x => op x (f x)
+structure CliffordCM.Clifford.{u} (S : Type u) [Semigroup S] : Prop
+number of parameters: 2
+fields:
+  CliffordCM.Clifford.regular : ∀ (x : S), ∃ y, x * y * x = x
+  CliffordCM.Clifford.central : ∀ (e : S), e * e = e → ∀ (x : S), e * x = x * e
+constructor:
+  CliffordCM.Clifford.mk.{u} {S : Type u} [Semigroup S] (regular : ∀ (x : S), ∃ y, x * y * x = x)
+    (central : ∀ (e : S), e * e = e → ∀ (x : S), e * x = x * e) : CliffordCM.Clifford S
+structure CliffordCM.Level.{u} {S : Type u} [Semigroup S] (C : CliffordCM.Clifford S) : Type u
+number of parameters: 3
+fields:
+  CliffordCM.Level.val : S
+  CliffordCM.Level.idempotent : self.val * self.val = self.val
+constructor:
+  CliffordCM.Level.mk.{u} {S : Type u} [Semigroup S] {C : CliffordCM.Clifford S} (val : S)
+    (idempotent : val * val = val) : CliffordCM.Level C
+def CliffordCM.Layer.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : CliffordCM.Clifford S) → CliffordCM.Level C → Type (max 0 u) :=
+fun {S} [Semigroup S] C e => { x // CliffordCM.unitAt C x = e.val }
+structure CliffordCM.Table.{u} {E : Type u} [PartialOrder E] (G : E → Type u) [(e : E) → Group (G e)] : Type u
+number of parameters: 4
+fields:
+  CliffordCM.Table.mul : Sigma G → Sigma G → Sigma G
+  CliffordCM.Table.left : ∀ (x y : Sigma G), (self.mul x y).fst ≤ x.fst
+  CliffordCM.Table.right : ∀ (x y : Sigma G), (self.mul x y).fst ≤ y.fst
+  CliffordCM.Table.same : ∀ (e : E) (x y : G e), self.mul ⟨e, x⟩ ⟨e, y⟩ = ⟨e, x * y⟩
+  CliffordCM.Table.proj : {a b : E} → b < a → G a →* G b
+  CliffordCM.Table.upper : ∀ {a b : E} (h : b < a) (x : G a) (y : G b),
+      self.mul ⟨a, x⟩ ⟨b, y⟩ = ⟨b, (self.proj h) x * y⟩
+constructor:
+  CliffordCM.Table.mk.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+    (mul : Sigma G → Sigma G → Sigma G) (left : ∀ (x y : Sigma G), (mul x y).fst ≤ x.fst)
+    (right : ∀ (x y : Sigma G), (mul x y).fst ≤ y.fst) (same : ∀ (e : E) (x y : G e), mul ⟨e, x⟩ ⟨e, y⟩ = ⟨e, x * y⟩)
+    (proj : {a b : E} → b < a → G a →* G b)
+    (upper : ∀ {a b : E} (h : b < a) (x : G a) (y : G b), mul ⟨a, x⟩ ⟨b, y⟩ = ⟨b, (proj h) x * y⟩) : CliffordCM.Table G
+def CliffordCM.Bad.{u} : {E : Type u} → (G : E → Type u) → [inst : (e : E) → Group (G e)] → E → Prop :=
+fun {E} G [(e : E) → Group (G e)] e => Finite (G e) ∧ ¬CliffordCM.HasCM fun x y => x * y
+structure CliffordCM.Point.{u} {E : Type u} (G : E → Type u) [(e : E) → Group (G e)] : Type u
+number of parameters: 3
+fields:
+  CliffordCM.Point.e : E
+  CliffordCM.Point.a : G self.e
+  CliffordCM.Point.z : ℤ
+  CliffordCM.Point.ok : Finite (G self.e) → self.a = 1 ∧ self.z = 0
+constructor:
+  CliffordCM.Point.mk.{u} {E : Type u} {G : E → Type u} [(e : E) → Group (G e)] (e : E) (a : G e) (z : ℤ)
+    (ok : Finite (G e) → a = 1 ∧ z = 0) : CliffordCM.Point G
+def CliffordCM.Rise.{u} : {E : Type u} →
+  [inst : PartialOrder E] →
+    {G : E → Type u} → [inst : (e : E) → Group (G e)] → CliffordCM.Point G → CliffordCM.Point G → Prop :=
+fun {E} [PartialOrder E] {G} [(e : E) → Group (G e)] x y => x.e < y.e ∨ ⟨x.e, x.a⟩ = ⟨y.e, y.a⟩ ∧ x.z < y.z
+def CliffordCM.Cover.{u} : {E : Type u} →
+  [inst : PartialOrder E] → (G : E → Type u) → [inst : (e : E) → Group (G e)] → Prop :=
+fun {E} [PartialOrder E] G [(e : E) → Group (G e)] =>
+  ∃ ι c,
+    Function.Injective c ∧
+      (∀ (i : ι) (n : ℤ), CliffordCM.Rise (c (i, n)) (c (i, n + 1))) ∧
+        ∀ (e : E), CliffordCM.Bad G e → CliffordCM.base G e ∈ Set.range c
+def CliffordCM.Through.{u} : {E : Type u} →
+  [inst : PartialOrder E] → (G : E → Type u) → [inst : (e : E) → Group (G e)] → E → Prop :=
+fun {E} [PartialOrder E] G [(e : E) → Group (G e)] e =>
+  ∃ c, CliffordCM.base G e ∈ Set.range c ∧ ∀ (n : ℤ), CliffordCM.Rise (c n) (c (n + 1))
+structure CliffordCM.Layout.{u} {E : Type u} [PartialOrder E] (G : E → Type u) [(e : E) → Group (G e)] : Type (u + 1)
+number of parameters: 4
+fields:
+  CliffordCM.Layout.I : Type u
+  CliffordCM.Layout.onC : self.I → Set E
+  CliffordCM.Layout.small : ∀ (i : self.I), (self.onC i).Countable
+  CliffordCM.Layout.capacity : ∀ (e : E), Infinite (G e) → Cardinal.mk { i // e ∈ self.onC i } ≤ Cardinal.mk (G e)
+  CliffordCM.Layout.unique : ∀ {i j : self.I} {e : E}, Finite (G e) → e ∈ self.onC i → e ∈ self.onC j → i = j
+  CliffordCM.Layout.cover : ∀ (e : E), CliffordCM.Bad G e → ∃ i, e ∈ self.onC i
+  CliffordCM.Layout.up : ∀ (i : self.I) (e : E),
+      Finite (G e) →
+        e ∈ self.onC i →
+          (∃ d ∈ self.onC i, Infinite (G d) ∧ e < d) ∨ {d | d ∈ self.onC i ∧ Finite (G d) ∧ e < d}.Infinite
+  CliffordCM.Layout.down : ∀ (i : self.I) (e : E),
+      Finite (G e) →
+        e ∈ self.onC i →
+          (∃ d ∈ self.onC i, Infinite (G d) ∧ d < e) ∨ {d | d ∈ self.onC i ∧ Finite (G d) ∧ d < e}.Infinite
+constructor:
+  CliffordCM.Layout.mk.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)] (I : Type u)
+    (onC : I → Set E) (small : ∀ (i : I), (onC i).Countable)
+    (capacity : ∀ (e : E), Infinite (G e) → Cardinal.mk { i // e ∈ onC i } ≤ Cardinal.mk (G e))
+    (unique : ∀ {i j : I} {e : E}, Finite (G e) → e ∈ onC i → e ∈ onC j → i = j)
+    (cover : ∀ (e : E), CliffordCM.Bad G e → ∃ i, e ∈ onC i)
+    (up :
+      ∀ (i : I) (e : E),
+        Finite (G e) →
+          e ∈ onC i → (∃ d ∈ onC i, Infinite (G d) ∧ e < d) ∨ {d | d ∈ onC i ∧ Finite (G d) ∧ e < d}.Infinite)
+    (down :
+      ∀ (i : I) (e : E),
+        Finite (G e) →
+          e ∈ onC i → (∃ d ∈ onC i, Infinite (G d) ∧ d < e) ∨ {d | d ∈ onC i ∧ Finite (G d) ∧ d < e}.Infinite) :
+    CliffordCM.Layout G
+def CliffordCM.Sol.{u} : {E : Type u} →
+  [inst : PartialOrder E] →
+    {G : E → Type u} → [inst_1 : (e : E) → Group (G e)] → CliffordCM.Table G → E → Set (Sigma G) → Prop :=
+fun {E} [PartialOrder E] {G} [(e : E) → Group (G e)] T e s =>
+  ∃ f p, Function.Injective f ∧ Set.range f = s ∧ ∀ (y : G e), T.mul (f y) ⟨e, y⟩ = ⟨e, p y⟩
+structure CliffordCM.Fork.{u} (A : Type u) : Type u
+number of parameters: 1
+fields:
+  CliffordCM.Fork.z : ℤ
+  CliffordCM.Fork.a : Option A
+  CliffordCM.Fork.flag : self.a = none ↔ self.z ≠ 0
+constructor:
+  CliffordCM.Fork.mk.{u} {A : Type u} (z : ℤ) (a : Option A) (flag : a = none ↔ z ≠ 0) : CliffordCM.Fork A
+def CliffordCM.productTable.{u} : (E X : Type u) →
+  [inst : SemilatticeInf E] → [inst_1 : Group X] → CliffordCM.Table fun x => X :=
+fun E X [SemilatticeInf E] [Group X] =>
+  { mul := fun s t => ⟨s.fst ⊓ t.fst, s.snd * t.snd⟩, left := ⋯, right := ⋯, same := ⋯,
+    proj := fun {a b} x => MonoidHom.id X, upper := ⋯ }
+def CliffordCM.boolGroup : Group Bool :=
+{ mul := xor, mul_assoc := Bool.xor_assoc, one := false, one_mul := CliffordCM.boolGroup._proof_17,
+  mul_one := CliffordCM.boolGroup._proof_18, npow_zero := CliffordCM.boolGroup._proof_19,
+  npow_succ := CliffordCM.boolGroup._proof_20, inv := fun x => x, div_eq_mul_inv := CliffordCM.boolGroup._proof_21,
+  zpow_zero' := CliffordCM.boolGroup._proof_22, zpow_succ' := CliffordCM.boolGroup._proof_23,
+  zpow_neg' := CliffordCM.boolGroup._proof_24, inv_mul_cancel := CliffordCM.boolGroup._proof_25 }
+def CliffordCM.unitAt.{u} : {S : Type u} → [inst : Semigroup S] → CliffordCM.Clifford S → S → S :=
+fun {S} [Semigroup S] C x => x * CliffordCM.back C x
+def CliffordCM.layerGroup.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : CliffordCM.Clifford S) → (e : CliffordCM.Level C) → Group (CliffordCM.Layer C e) :=
+fun {S} [Semigroup S] C e =>
+  { mul := fun x y => ⟨↑x * ↑y, ⋯⟩, mul_assoc := ⋯, one := ⟨e.val, ⋯⟩, one_mul := ⋯, mul_one := ⋯, npow_zero := ⋯,
+    npow_succ := ⋯, inv := fun x => ⟨CliffordCM.back C ↑x, ⋯⟩, div_eq_mul_inv := ⋯, zpow_zero' := ⋯, zpow_succ' := ⋯,
+    zpow_neg' := ⋯, inv_mul_cancel := ⋯ }
+def CliffordCM.intrinsicTable.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : CliffordCM.Clifford S) → CliffordCM.Table (CliffordCM.Layer C) :=
+fun {S} [Semigroup S] C =>
+  { mul := fun x y => (CliffordCM.decode✝ C).symm ((CliffordCM.decode✝ C) x * (CliffordCM.decode✝ C) y), left := ⋯,
+    right := ⋯, same := ⋯, proj := fun {a b} => CliffordCM.restrictTo✝ C, upper := ⋯ }
+def CliffordCM.levelOrder.{u} : {S : Type u} →
+  [inst : Semigroup S] → (C : CliffordCM.Clifford S) → PartialOrder (CliffordCM.Level C) :=
+fun {S} [Semigroup S] C =>
+  { le := fun a b => a.val * b.val = a.val, le_refl := ⋯, le_trans := ⋯, lt_iff_le_not_le := ⋯, le_antisymm := ⋯ }
+def CliffordCM.forkOrder.{u} : {A : Type u} → PartialOrder (CliffordCM.Fork A) :=
+fun {A} =>
+  { le := fun x y => x = y ∨ x.z < y.z, lt := fun x y => x.z < y.z, le_refl := ⋯, le_trans := ⋯, lt_iff_le_not_le := ⋯,
+    le_antisymm := ⋯ }
+def CliffordCM.forkMeet.{u} : {A : Type u} → SemilatticeInf (CliffordCM.Fork A) :=
+fun {A} =>
+  let __src := CliffordCM.forkOrder;
+  { toPartialOrder := __src, inf := fun x y => if x ≤ y then x else if y ≤ x then y else CliffordCM.below✝,
+    inf_le_left := ⋯, inf_le_right := ⋯, le_inf := ⋯ }
+def CliffordCM.line.{u} : {A : Type u} → A → ℤ → CliffordCM.Fork A :=
+fun {A} a z => { z := z, a := if z = 0 then some a else none, flag := ⋯ }
+def CliffordCM.productSemigroup.{u} : (E X : Type u) →
+  [inst : SemilatticeInf E] → [inst : Group X] → Semigroup ((_ : E) × X) :=
+fun E X [SemilatticeInf E] [Group X] => { mul := (CliffordCM.productTable E X).mul, mul_assoc := ⋯ }
+CliffordCM.sufficient.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  (T : CliffordCM.Table G) (h : CliffordCM.Cover G) : CliffordCM.HasCM T.mul
+'CliffordCM.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.finite_point.{u} {E : Type u} {G : E → Type u} [(e : E) → Group (G e)] (x : CliffordCM.Point G)
+  (h : Finite (G x.e)) : x = CliffordCM.base G x.e
+'CliffordCM.finite_point' depends on axioms: [propext]
+CliffordCM.rise_le.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)] {x y : CliffordCM.Point G}
+  (h : CliffordCM.Rise x y) : x.e ≤ y.e
+'CliffordCM.rise_le' depends on axioms: [propext]
+CliffordCM.rise_irr.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  (x : CliffordCM.Point G) : ¬CliffordCM.Rise x x
+'CliffordCM.rise_irr' depends on axioms: [propext]
+CliffordCM.rise_trans.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  {x y z : CliffordCM.Point G} (h : CliffordCM.Rise x y) (k : CliffordCM.Rise y z) : CliffordCM.Rise x z
+'CliffordCM.rise_trans' depends on axioms: [propext]
+CliffordCM.through_between.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)] {a b e : E}
+  (ha : Infinite (G a)) (hb : Infinite (G b)) (l : a < e) (r : e < b) : CliffordCM.Through G e
+'CliffordCM.through_between' depends on axioms: [propext, Quot.sound]
+CliffordCM.finite_levels.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)] [Finite E]
+  (T : CliffordCM.Table G) :
+  CliffordCM.HasCM T.mul ↔ ∀ (e : E), CliffordCM.Bad G e → ∃ a b, Infinite (G a) ∧ Infinite (G b) ∧ a < e ∧ e < b
+'CliffordCM.finite_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.three_levels {H : Fin 3 → Type} [(i : Fin 3) → Group (H i)] (T : CliffordCM.Table H)
+  (middle : CliffordCM.Bad H 1) : CliffordCM.HasCM T.mul ↔ Infinite (H 0) ∧ Infinite (H 2)
+'CliffordCM.three_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.countable_rising_perm.{u} {α : Type u} [Countable α] (R : α → α → Prop) (irr : ∀ (a : α), ¬R a a)
+  (tr : ∀ {a b c : α}, R a b → R b c → R a c) (up : ∀ (a : α), ∃ b, R a b) (down : ∀ (a : α), ∃ b, R b a) :
+  ∃ p, ∀ (a : α), R a (p a)
+'CliffordCM.countable_rising_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.countable_components.{u} {α : Type u} (u d : α → α) (cu : ∀ (b : α), {a | u a = b}.Countable)
+  (cd : ∀ (b : α), {a | d a = b}.Countable) :
+  ∃ ι c, (∀ (a : α), c (u a) = c a) ∧ (∀ (a : α), c (d a) = c a) ∧ ∀ (i : ι), {a | c a = i}.Countable
+'CliffordCM.countable_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.rising_perm.{u} {α : Type u} (R : α → α → Prop) (irr : ∀ (a : α), ¬R a a)
+  (tr : ∀ {a b c : α}, R a b → R b c → R a c) (u d : α → α) (hu : ∀ (a : α), R a (u a)) (hd : ∀ (a : α), R (d a) a)
+  (cu : ∀ (b : α), {a | u a = b}.Countable) (cd : ∀ (b : α), {a | d a = b}.Countable) : ∃ p, ∀ (a : α), R a (p a)
+'CliffordCM.rising_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.rising_perm_iff_chains.{u} {α : Type u} (R : α → α → Prop) (irr : ∀ (a : α), ¬R a a)
+  (tr : ∀ {a b c : α}, R a b → R b c → R a c) :
+  (∃ p, ∀ (a : α), R a (p a)) ↔ ∃ ι c, ∀ (i : ι) (n : ℤ), R (c (i, n)) (c (i, n + 1))
+'CliffordCM.rising_perm_iff_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.countable_cover_iff.{u} {α : Type u} (R : α → α → Prop) (irr : ∀ (a : α), ¬R a a)
+  (tr : ∀ {a b c : α}, R a b → R b c → R a c) (s : Set α) (hs : s.Countable) :
+  (∃ t, s ⊆ t ∧ ∃ p, ∀ (a : ↑t), R ↑a ↑(p a)) ↔ ∀ x ∈ s, ∃ c, x ∈ Set.range c ∧ ∀ (n : ℤ), R (c n) (c (n + 1))
+'CliffordCM.countable_cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.criterion.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  (T : CliffordCM.Table G) : CliffordCM.HasCM T.mul ↔ CliffordCM.Cover G
+'CliffordCM.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.same_layers.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  (T U : CliffordCM.Table G) : CliffordCM.HasCM T.mul ↔ CliffordCM.HasCM U.mul
+'CliffordCM.same_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.countable_bad.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  (T : CliffordCM.Table G) (hc : {e | CliffordCM.Bad G e}.Countable) :
+  CliffordCM.HasCM T.mul ↔ ∀ (e : E), CliffordCM.Bad G e → CliffordCM.Through G e
+'CliffordCM.countable_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.countable_finite.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)] [Countable E]
+  [∀ (e : E), Finite (G e)] (T : CliffordCM.Table G) :
+  CliffordCM.HasCM T.mul ↔ ∀ (e : E), CliffordCM.Bad G e → ∃ c, e ∈ Set.range c ∧ StrictMono c
+'CliffordCM.countable_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.zones.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)] (T : CliffordCM.Table G)
+  (L : CliffordCM.Layout G) :
+  ∃ A,
+    (∀ (i : L.I), (A i).Countable) ∧
+      (∀ (i j : L.I), ∀ x ∈ A i, x ∈ A j → i = j) ∧
+        (∀ (i : L.I) (x : Sigma G), Finite (G x.fst) → (x ∈ A i ↔ x.fst ∈ L.onC i)) ∧
+          (∀ (e : E), Infinite (G e) → ∃ k, Function.Injective k ∧ ∀ (x : G e) (i : L.I), ⟨e, k x⟩ ∉ A i) ∧
+            ∀ (i : L.I), ∀ b ∈ CliffordCM.part L i, {x | x ∈ A i ∧ ∀ (y : G b), T.mul x ⟨b, y⟩ = ⟨b, y⟩}.Infinite
+'CliffordCM.zones' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.finitePlacement.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  (T : CliffordCM.Table G) (B : Set E) (A : Set (Sigma G)) (M : Sigma G → Prop) (cb : B.Countable) (ca : A.Countable)
+  (fin : ∀ b ∈ B, Finite (G b)) (inside : ∀ (x : Sigma G), x.fst ∈ B → x ∈ A)
+  (supply : ∀ b ∈ B, {x | x ∈ A ∧ ∀ (y : G b), T.mul x ⟨b, y⟩ = ⟨b, y⟩}.Infinite)
+  (lower : ∀ r ∈ A, M r → {b | b ∈ B ∧ b < r.fst}.Infinite) :
+  ∃ f p,
+    (Function.Injective fun w => f w.fst w.snd) ∧
+      (∀ (b : ↑B) (y : G ↑b), f b y ∈ A ∧ T.mul (f b y) ⟨↑b, y⟩ = ⟨↑b, (p b) y⟩) ∧ ∀ r ∈ A, M r → ∃ b y, f b y = r
+'CliffordCM.finitePlacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.productClifford.{u} (E X : Type u) [SemilatticeInf E] [Group X] : CliffordCM.Clifford ((_ : E) × X)
+'CliffordCM.productClifford' depends on axioms: [propext]
+CliffordCM.fork_through.{u} {A : Type u} (X : Type u) [Group X] [Nonempty A] (e : CliffordCM.Fork A) :
+  CliffordCM.Through (fun x => X) e
+'CliffordCM.fork_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.fork_no_cover.{u} {A X : Type u} [Group X] [Uncountable A] [Finite X]
+  (bad : ¬CliffordCM.HasCM fun x y => x * y) : ¬CliffordCM.Cover fun x => X
+'CliffordCM.fork_no_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.antichain_example (A : Type) [Uncountable A] :
+  CliffordCM.Clifford ((_ : CliffordCM.Fork A) × Bool) ∧
+    (∀ (e : CliffordCM.Fork A), CliffordCM.Bad (fun x => Bool) e ∧ CliffordCM.Through (fun x => Bool) e) ∧
+      ¬CliffordCM.HasCM fun x y => x * y
+'CliffordCM.antichain_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.infinite_matching.{u} {α : Type u} [Infinite α] (R : α → α → α → Prop)
+  (hx : ∀ (x : α), ∃ g h, Function.Injective g ∧ Function.Injective h ∧ ∀ (t : α), R x (g t) (h t))
+  (hy : ∀ (y : α), ∃ f h, Function.Injective f ∧ Function.Injective h ∧ ∀ (t : α), R (f t) y (h t))
+  (hz : ∀ (z : α), ∃ f g, Function.Injective f ∧ Function.Injective g ∧ ∀ (t : α), R (f t) (g t) z) :
+  ∃ f g, Function.Bijective f ∧ Function.Bijective g ∧ ∀ (x : α), R x (f x) (g x)
+'CliffordCM.infinite_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.infinitePlacement.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  (T : CliffordCM.Table G) (e : E) [Infinite (G e)] (s : Set (Sigma G)) (upper : ∀ r ∈ s, e ≤ r.fst)
+  (size : Cardinal.mk ↑s ≤ Cardinal.mk (G e)) (keep : ∃ k, Function.Injective k ∧ ∀ (x : G e), ⟨e, k x⟩ ∈ s) :
+  ∃ f p, Function.Injective f ∧ Set.range f = s ∧ ∀ (y : G e), T.mul (f y) ⟨e, y⟩ = ⟨e, p y⟩
+'CliffordCM.infinitePlacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.unit_mul.{u} {S : Type u} [Semigroup S] (C : CliffordCM.Clifford S) (x y : S) :
+  CliffordCM.unitAt C (x * y) = CliffordCM.unitAt C x * CliffordCM.unitAt C y
+'CliffordCM.unit_mul' depends on axioms: [Classical.choice]
+CliffordCM.transport.{u} {S A : Type u} (m : A → A → A) (n : S → S → S) (e : A ≃ S)
+  (h : ∀ (x y : A), e (m x y) = n (e x) (e y)) : CliffordCM.HasCM m → CliffordCM.HasCM n
+'CliffordCM.transport' depends on axioms: [propext, Quot.sound]
+CliffordCM.clifford_iff.{u} {S : Type u} [Semigroup S] (C : CliffordCM.Clifford S) :
+  (CliffordCM.HasCM fun x y => x * y) ↔ CliffordCM.Cover (CliffordCM.Layer C)
+'CliffordCM.clifford_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.layout_of_cover.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  (h : CliffordCM.Cover G) : Nonempty (CliffordCM.Layout G)
+'CliffordCM.layout_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.necessary.{u} {E : Type u} [PartialOrder E] {G : E → Type u} [(e : E) → Group (G e)]
+  (T : CliffordCM.Table G) : CliffordCM.HasCM T.mul → CliffordCM.Cover G
+'CliffordCM.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.reserve.{u} {G I : Type u} [Group G] [Infinite G] (h : Nonempty (I ↪ G)) (F : I → Type u)
+  [(i : I) → Group (F i)] [∀ (i : I), Finite (F i)] (p : (i : I) → G →* F i) :
+  ∃ d k, Function.Injective d ∧ Function.Injective k ∧ (∀ (i : I) (g : G), d i ≠ k g) ∧ ∀ (i : I), (p i) (d i) = 1
+'CliffordCM.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordCM.place.{u} {B R : Type u} [Countable B] [Countable R] (X : B → Type u) [∀ (b : B), Finite (X b)]
+  (M : R → Prop) (T : (b : B) → R → X b → X b → Prop)
+  (fill : ∀ (b : B) (s : Set R), s.Finite → ∃ f p, Function.Injective f ∧ ∀ (y : X b), f y ∉ s ∧ T b (f y) y (p y))
+  (absorb :
+    ∀ (r : R),
+      M r →
+        ∀ (s : Set R) (t : Set B),
+          s.Finite →
+            t.Finite →
+              r ∉ s →
+                ∃ b ∉ t, ∃ f p, Function.Injective f ∧ (∀ (y : X b), f y ∉ s ∧ T b (f y) y (p y)) ∧ r ∈ Set.range f) :
+  ∃ f p,
+    (Function.Injective fun w => f w.fst w.snd) ∧
+      (∀ (b : B) (y : X b), T b (f b y) y ((p b) y)) ∧ ∀ (r : R), M r → ∃ b y, f b y = r
+'CliffordCM.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS transitive axiom audit for 306 declarations, union [propext, Quot.sound, Classical.choice]
+exit 0
+
+$ lean -j1 -DwarningAsError=true --run Replay.lean
+CliffordCM.Basic  46 declarations
+CliffordCM.Chains  11 declarations
+CliffordCM.Necessary  23 declarations
+CliffordCM.Reserve  2 declarations
+CliffordCM.Layout  28 declarations
+CliffordCM.Transfer  23 declarations
+CliffordCM.Finite  3 declarations
+CliffordCM.Donors  4 declarations
+CliffordCM.Infinite  7 declarations
+CliffordCM.Assemble  9 declarations
+CliffordCM.Criterion  6 declarations
+CliffordCM.Bounds  15 declarations
+CliffordCM.Intrinsic  73 declarations
+CliffordCM.Fork  56 declarations
+CliffordCM  0 declarations
+306 entries, 0 identical repeats
+PASS kernel replay, 15 modules, 306 declarations, 184 theorem declarations
+exit 0
+
+SHA-256 of verification inputs
+a19bd66965f72a86ba18b84fab82ee1aaae5691be1807d1bd13e75a0e7c51fcb  CliffordCM.lean
+01c5312be00fcaae0e734620e48d5ba20362b34de51240cde89ae619bcb39af4  CliffordCM/Assemble.lean
+b755d6310ed24bf405c4448dd171e0758c8d708bfb2df81cf46bb725384f9849  CliffordCM/Basic.lean
+4697bf90e1b940d0a7d924ca1aa25aa1c00bef997f295509865220c114f2a629  CliffordCM/Bounds.lean
+7ef9cdddf5e1f6b1cc54e553a6850d1fd8f8b760f8e573a76bfa58742eca747e  CliffordCM/Chains.lean
+3ff2d57cf82a7680b1eeae6709463c1b8e87ce9401763026bb22908e925fb602  CliffordCM/Criterion.lean
+963c0cfcb187f51a8c8671f342b5a3af90d8388201b9d79a697709beb1247cef  CliffordCM/Donors.lean
+f2dcbcdda496ed92b10d2d5d7cff40ee091d7a2c6520a4acfb3e62ca49c77676  CliffordCM/Finite.lean
+3fefdaf0f0453d0fd1a05c2eb520fa1505f26c2261446ff318111e0cfca10b77  CliffordCM/Fork.lean
+a2f86949f59aa97e02a78ece6f791ce7ca784cd5d6ac7704e20d8d21e7695106  CliffordCM/Infinite.lean
+09f767c5ceebaf7abe7c6f4a4e60a68c2b1d2e51e555c3deb3cb8effae204df8  CliffordCM/Intrinsic.lean
+d150eb86dc5da9d735c4657540abe00cad37d7772eb86e4daf334103830ae611  CliffordCM/Layout.lean
+5dbbc8672b1101ce4427babb234d6691ecefe11428d58b3c70439b21c9e00767  CliffordCM/Necessary.lean
+6ef4b4b63bd3c5a124e9a514012093ce7ce1680f5bed6c86360f4c936a53ffaa  CliffordCM/Reserve.lean
+5224b48d73b8cdb3f13f8c8fb360627291240df38e6a313b1d4cd741335de036  CliffordCM/Transfer.lean
+e589738f050de00300002825a883d41d2e0f807ddbb92a9d9ab3f2a0fd41f4c9  Audit.lean
+839ba8e473d0b7d0cade3007cc5ec26fb1a43d7671af1116ca79985f0ba3f140  Replay.lean
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean-toolchain
+8cd714d3244f1179e0157a54a2deb60bfd5c897f09b1072f005531e76b53fc6c  lakefile.toml
+4dcfd1659b732b19b3537687531ada43c6e1040a01d4fb46c188cd7ac4f14c34  lake-manifest.json
+954ecd9b025c85b203e0d472dd778825a55d5327c115201f56089f62a884258a  verify.py
+PASS all checks
